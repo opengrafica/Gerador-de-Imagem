@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #14201c;
+  --muted: #5b6b64;
+  --paper: #f3f0e8;
+  --paper-2: #e8efe9;
+  --line: rgba(20, 32, 28, 0.12);
+  --brand: #0f5c4c;
+  --brand-deep: #0a3d34;
+  --accent: #d97706;
+  --danger: #b42318;
+  --surface: rgba(255, 255, 255, 0.72);
+  --shadow: 0 24px 60px rgba(10, 40, 32, 0.12);
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(15, 92, 76, 0.16), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(217, 119, 6, 0.12), transparent 50%),
+    linear-gradient(180deg, #f7f4ec 0%, #e9f0ea 48%, #f3f0e8 100%);
+  font-family: var(--font-outfit), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(15, 92, 76, 0.2);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) scale(1.03);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.7s ease both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 0.8s ease 0.12s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.85s ease 0.24s both;
+}
+
+.animate-drift {
+  animation: drift 10s ease-in-out infinite;
+}
+
+.brand-shimmer {
+  background: linear-gradient(110deg, #0a3d34 0%, #0f5c4c 35%, #d97706 55%, #0f5c4c 75%, #0a3d34 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
