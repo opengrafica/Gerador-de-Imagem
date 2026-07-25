@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Serif 4", ui-serif, Georgia, serif;
+
+  --color-ink: #0b1f3a;
+  --color-ink-soft: #1e3354;
+  --color-muted: #5b6b7c;
+  --color-paper: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-brand: #0f766e;
+  --color-brand-dark: #0b5a54;
+  --color-cta: #ea580c;
+  --color-cta-dark: #c2410c;
+  --color-line: #d8e0ea;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-ink: #e8eef7;
+  --color-ink-soft: #c5d0e0;
+  --color-muted: #9aa8b8;
+  --color-paper: #0a1220;
+  --color-surface: #111b2d;
+  --color-line: #243247;
+  --color-brand: #2dd4bf;
+  --color-brand-dark: #14b8a6;
+  --color-cta: #fb923c;
+  --color-cta-dark: #f97316;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+    radial-gradient(700px 360px at 95% 0%, rgba(234, 88, 12, 0.1), transparent 50%),
+    var(--color-paper);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(15, 118, 110, 0.25);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.6s ease both;
+}
+
+.animate-rise-delay {
+  animation: rise 0.7s ease 0.1s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise 0.75s ease 0.2s both;
+}
