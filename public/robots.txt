@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://curriculoja.vercel.app/sitemap.xml
